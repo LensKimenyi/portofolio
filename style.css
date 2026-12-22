@@ -222,10 +222,9 @@ section .title::after{
     width: 45%;
 }
 .about .about-content .left img{
-    height: 500px;
+    height: 700px;
     width: 400px;
     object-fit: cover;
-    object-position: center 20%;
     border-radius: 6px;
 }
 .about .about-content .right{
