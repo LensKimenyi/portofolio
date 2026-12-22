@@ -443,7 +443,11 @@ section .title::after{
 }
 
 
-/* Certifications & Professional Development */
+
+/* ========================================
+   CERTIFICATIONS & PROFESSIONAL DEVELOPMENT
+======================================== */
+
 .certifications {
     padding: 80px 0;
     background: #f7f7f7;
@@ -457,55 +461,150 @@ section .title::after{
 }
 
 .certifications-intro {
-    text-align: center;
     max-width: 750px;
-    margin: 0 auto 40px;
-    font-size: 16px;
+    margin: 0 auto 45px;
+    text-align: center;
     color: #555;
+    font-size: 16px;
     line-height: 1.7;
 }
 
-.certification-category {
-    margin-bottom: 35px;
+/* Certification layout */
+
+.certification-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
 }
 
-.certification-category h3 {
-    color: crimson;
-    font-size: 23px;
-    margin-bottom: 18px;
-    border-left: 4px solid crimson;
-    padding-left: 12px;
-}
+/* Individual cards */
 
-.certification-item {
+.certification-card {
     background: #fff;
-    padding: 18px 22px;
-    margin-bottom: 12px;
-    border-radius: 6px;
-    border-left: 3px solid crimson;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease;
+    padding: 30px;
+    border-radius: 8px;
+    border-bottom: 3px solid crimson;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    transition: all 0.3s ease;
 }
 
-.certification-item:hover {
-    transform: translateX(5px);
+.certification-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.10);
 }
 
-.certification-item h4 {
+/* Highlight ISO certification */
+
+.featured-certification {
+    grid-column: 1 / -1;
+    border-left: 4px solid crimson;
+    background: #fff;
+}
+
+/* Icons */
+
+.certification-icon {
+    min-width: 55px;
+    height: 55px;
+    background: #fff0f2;
+    color: crimson;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 23px;
+}
+
+/* Card content */
+
+.certification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.certification-category-label {
+    display: inline-block;
+    color: crimson;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 15px;
+}
+
+.certification-content h3 {
+    color: #222;
     font-size: 17px;
     font-weight: 600;
-    color: #222;
+    line-height: 1.5;
     margin-bottom: 6px;
 }
 
-.certification-item p {
-    font-size: 14px;
+.certification-issuer {
     color: #666;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+/* Individual qualification entries */
+
+.certification-entry {
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.certification-entry:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.certification-entry h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.certification-entry p {
+    font-size: 13px;
+    color: #777;
     margin: 0;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 768px) {
+.certification-entry p span {
+    color: crimson;
+    padding: 0 5px;
+}
+
+/* ISO exam status */
+
+.certification-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #f0f8f1;
+    color: #287a3e;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .certification-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-certification {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 600px) {
     .certifications {
         padding: 60px 20px;
     }
@@ -514,14 +613,22 @@ section .title::after{
         font-size: 27px;
     }
 
-    .certification-category h3 {
-        font-size: 20px;
+    .certification-card {
+        padding: 22px 18px;
+        gap: 14px;
     }
 
-    .certification-item {
-        padding: 15px;
+    .certification-icon {
+        min-width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .certification-content h3 {
+        font-size: 15px;
     }
 }
+
 
 /* contact section styling */
 .contact .title::after{
